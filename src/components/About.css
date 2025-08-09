@@ -1,0 +1,352 @@
+.about {
+  padding: 100px 20px;
+  background: linear-gradient(to bottom, #ffffff, #f0f9ff);
+  position: relative;
+  overflow: hidden;
+}
+
+.about::before,
+.about::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.15;
+  z-index: 0;
+  animation: float 12s infinite ease-in-out;
+}
+
+.about::before {
+  top: 10%;
+  left: 5%;
+  width: 300px;
+  height: 300px;
+  background: #4299e1;
+  animation-delay: 0s;
+}
+
+.about::after {
+  bottom: 10%;
+  right: 5%;
+  width: 250px;
+  height: 250px;
+  background: #805ad5;
+  animation-delay: 2s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) translateX(0);
+  }
+  50% {
+    transform: translateY(-20px) translateX(15px);
+  }
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.about h2 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  margin-bottom: 2rem;
+  text-align: center;
+  background: linear-gradient(90deg, #4299e1, #805ad5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Tools Carousel Styles */
+.tools-carousel-container {
+  margin-bottom: 4rem;
+  padding: 0 2rem;
+}
+
+.tools-carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 2rem 0;
+}
+
+.tools-track {
+  display: flex;
+  transition: transform 0.5s ease;
+  gap: 2.5rem;
+  padding: 0 1.5rem;
+}
+
+.tool-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 100px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: transform;
+}
+
+.tool-icon {
+  width: 60px;
+  height: 60px;
+  object-fit: contain;
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.tool-name {
+  font-size: 0.9rem;
+  color: #4a5568;
+  text-align: center;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.tool-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+}
+
+.tool-item:hover .tool-icon {
+  transform: scale(1.1);
+}
+
+.tool-item:hover .tool-name {
+  color: #4299e1;
+}
+
+/* About Content Styles */
+.about-content {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.about-text p {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  color: #4a5568;
+}
+
+.about-text strong {
+  color: #2d3748;
+  font-weight: 600;
+}
+
+/* Work Samples Carousel */
+.work-carousel {
+  background: white;
+  border-radius: 24px;
+  padding: 2rem;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  height: 520px;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-inner {
+  display: flex;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  height: calc(100% - 50px);
+}
+
+.carousel-slide {
+  min-width: 100%;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slide-content {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.work-sample {
+  width: 85%;
+  height: 360px;
+  border-radius: 16px;
+  object-fit: cover;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.slide-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #4299e1;
+  z-index: 2;
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.slide-arrow.prev {
+  left: 5%;
+}
+
+.slide-arrow.next {
+  right: 5%;
+}
+
+.slide-arrow:hover {
+  background: #4299e1;
+  color: white;
+  border-color: #4299e1;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 16px rgba(66, 153, 225, 0.3);
+}
+
+.sample-description {
+  text-align: center;
+  color: #4a5568;
+  line-height: 1.7;
+  padding: 0 1rem;
+  max-width: 80%;
+  margin: 0 auto;
+  font-size: 1.1rem;
+}
+
+.carousel-indicators {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #e2e8f0;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  padding: 0;
+}
+
+.indicator.active {
+  background: #4299e1;
+  transform: scale(1.2);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .work-carousel {
+    order: -1;
+    height: 480px;
+  }
+  
+  .work-sample {
+    height: 320px;
+    width: 90%;
+  }
+
+  .tools-track {
+    gap: 2rem;
+  }
+
+  .slide-arrow {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .slide-arrow.prev {
+    left: 2%;
+  }
+  
+  .slide-arrow.next {
+    right: 2%;
+  }
+}
+
+@media (max-width: 768px) {
+  .about {
+    padding: 80px 20px;
+  }
+  
+  .tool-icon {
+    width: 50px;
+    height: 50px;
+  }
+
+  .tool-name {
+    font-size: 0.85rem;
+  }
+
+  .tools-carousel-container {
+    padding: 0 1.5rem;
+  }
+
+  .about-text p {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .work-sample {
+    height: 260px;
+    width: 95%;
+  }
+  
+  .slide-arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+
+  .tool-item {
+    min-width: 85px;
+    padding: 1.2rem;
+  }
+
+  .tool-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .tool-name {
+    font-size: 0.8rem;
+  }
+
+  .tools-track {
+    gap: 1.5rem;
+  }
+
+  .sample-description {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+}

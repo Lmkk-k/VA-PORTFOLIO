@@ -1,0 +1,238 @@
+/* src/components/Services.css */
+.services-section {
+  min-height: 85vh;
+  background: linear-gradient(135deg, #f0f9ff, #e6f4ff);
+  position: relative;
+  overflow: hidden;
+  padding: 4rem 2rem;
+}
+
+/* Floating blobs (same as hero) */
+.services-section::before,
+.services-section::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.3;
+  z-index: 0;
+  animation: float 12s infinite ease-in-out;
+}
+
+.services-section::before {
+  top: 20%;
+  left: 10%;
+  width: 300px;
+  height: 300px;
+  background: #4299e1;
+  animation-delay: 0s;
+}
+
+.services-section::after {
+  bottom: 15%;
+  right: 10%;
+  width: 250px;
+  height: 250px;
+  background: #805ad5;
+  animation-delay: 2s;
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.services-header h2 {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: #2d3748;
+  line-height: 1.2;
+  background: linear-gradient(90deg, #4299e1, #805ad5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 1rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+.service-indicator {
+  color: #4a5568;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.service-carousel {
+  max-width: 1200px;
+  margin: 0 auto;
+  position: relative;
+  z-index: 2;
+}
+
+.service-slide {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 
+    0 25px 50px -12px rgba(0, 0, 0, 0.25),
+    0 0 0 10px rgba(255, 255, 255, 0.8);
+  min-height: 500px;
+}
+
+.slide-image {
+  background-size: cover;
+  background-position: center;
+  transform: perspective(1000px) rotateY(-5deg);
+  transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.slide-image:hover {
+  transform: perspective(1000px) rotateY(0deg);
+}
+
+.slide-content {
+  padding: 3rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.slide-content h3 {
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  margin-bottom: 2rem;
+  color: #2d3748;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.service-icon {
+  font-size: 2rem;
+}
+
+.slide-content ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.slide-content li {
+  margin-bottom: 1.2rem;
+  padding-left: 2.5rem;
+  position: relative;
+  line-height: 1.6;
+  font-size: 1.1rem;
+  color: #4a5568;
+  animation: fadeInUp 0.8s ease-out;
+  animation-fill-mode: both;
+}
+
+.slide-content li:nth-child(1) { animation-delay: 0.1s; }
+.slide-content li:nth-child(2) { animation-delay: 0.2s; }
+.slide-content li:nth-child(3) { animation-delay: 0.3s; }
+.slide-content li:nth-child(4) { animation-delay: 0.4s; }
+.slide-content li:nth-child(5) { animation-delay: 0.5s; }
+
+.slide-content li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.6em;
+  width: 1.2rem;
+  height: 1.2rem;
+  background: linear-gradient(135deg, #4299e1, #805ad5);
+  border-radius: 50%;
+}
+
+.nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: white;
+  border: none;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+  z-index: 3;
+  transition: all 0.3s ease;
+  font-size: 1.8rem;
+  color: #4299e1;
+}
+
+.nav-arrow:hover {
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  color: #805ad5;
+}
+
+.prev {
+  left: -30px;
+}
+
+.next {
+  right: -30px;
+}
+
+/* Animations (same as hero) */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-30px) translateX(20px); }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .service-slide {
+    grid-template-columns: 1fr;
+    min-height: auto;
+  }
+  
+  .slide-image {
+    height: 300px;
+    transform: perspective(1000px) rotateX(-5deg);
+  }
+  
+  .slide-image:hover {
+    transform: perspective(1000px) rotateX(0deg);
+  }
+  
+  .nav-arrow {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .prev {
+    left: 10px;
+  }
+  
+  .next {
+    right: 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 3rem 1rem;
+  }
+  
+  .slide-content {
+    padding: 2rem;
+  }
+  
+  .slide-content li {
+    font-size: 1rem;
+    padding-left: 2rem;
+  }
+}
